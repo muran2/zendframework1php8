@@ -384,7 +384,7 @@ if (!is_array($this->preparedQueue)) {
  * @copyright  Copyright (c) 2005-2015 Zend Technologies USA Inc. (http://www.zend.com)
  * @license    http://framework.zend.com/license/new-bsd     New BSD License
  */
-class Zend_Stdlib_SplPriorityQueue extends SplPriorityQueue implements Serializable
+class Zend_Stdlib_SplPriorityQueue extends SplPriorityQueue
 {
     /**
      * @var int Seed used to ensure queue order for items of the same priority
@@ -416,7 +416,7 @@ class Zend_Stdlib_SplPriorityQueue extends SplPriorityQueue implements Serializa
      * @param  mixed $priority 
      * @return void
      */
-    public function insert($datum, $priority)
+    public function insert(mixed $datum, mixed $priority): true
     {
         // If using the native PHP SplPriorityQueue implementation, we need to
         // hack around it to ensure that items registered at the same priority
@@ -427,7 +427,7 @@ class Zend_Stdlib_SplPriorityQueue extends SplPriorityQueue implements Serializa
                 $priority = array($priority, $this->serial--);
             }
         }
-        parent::insert($datum, $priority);
+        return parent::insert($datum, $priority);
     }
 
     /**
@@ -495,5 +495,15 @@ class Zend_Stdlib_SplPriorityQueue extends SplPriorityQueue implements Serializa
         foreach (unserialize($data) as $item) {
             $this->insert($item['data'], $item['priority']);
         }
+    }
+
+    public function __serialize(): array
+    {
+        return array('data' => $this->serialize());
+    }
+
+    public function __unserialize(array $data): void
+    {
+        $this->unserialize($data['data']);
     }
 }
