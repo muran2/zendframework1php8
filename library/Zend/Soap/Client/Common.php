@@ -59,12 +59,20 @@ class Zend_Soap_Client_Common extends SoapClient
      * @param string $location
      * @param string $action
      * @param int    $version
-     * @param int    $one_way
-     * @return mixed
+     * @param bool   $one_way
+     * @param string|null $uriParserClass
+     * @return string|null
      */
-    function __doRequest($request, $location, $action, $version, $one_way = null)
+    public function __doRequest(
+        string $request,
+        string $location,
+        string $action,
+        int $version,
+        bool $one_way = false,
+        ?string $uriParserClass = null
+    ): ?string
     {
-        if ($one_way === null) {
+        if ($one_way === false) {
             return call_user_func($this->_doRequestCallback, $this, $request, $location, $action, $version);
         } else {
             return call_user_func($this->_doRequestCallback, $this, $request, $location, $action, $version, $one_way);
